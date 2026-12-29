@@ -263,3 +263,23 @@ button:hover {
     height: 110px;
   }
 }
+.music-button {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 999;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid #ffb5df;
+  background: linear-gradient(135deg, #ff4f9a, #8e35b9);
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 0 22px #ff4f9a99;
+  animation: musicGlow 2s infinite alternate;
+}
+
+@keyframes musicGlow {
+  from { box-shadow: 0 0 10px #ff4f9a66; }
+  to { box-shadow: 0 0 28px #ff4f9a; }
+}
