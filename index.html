@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для Василисы ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <main>
+    <section class="page active" id="page1">
+      <div class="subtitle">✦ ОСОБЕННЫЙ СЮРПРИЗ ✦</div>
+      <h1>Маленький сюрприз для значимого человека в моей жизни ❤️</h1>
+      <div class="heart">♥</div>
+      <p>Для тебя, Василиса...</p>
+      <button id="startButton">Начнём наше путешествие ✨</button>
+    </section>
+
+    <section class="page" id="page2">
+      <h1>Привет, Василиса 💗</h1>
+      <div class="envelope" id="envelope">💌</div>
+      <div class="letter" id="letter">
+        Я приготовил для тебя кое-что особенное.
+        Ты даже не представляешь, насколько ты дорога мне.
+      </div>
+      <button onclick="nextPage(3)">Продолжить ❤️</button>
+    </section>
+
+    <section class="page" id="page3">
+      <h1>Немного для тебя 🌹</h1>
+      <canvas id="roseCanvas" width="600" height="500"></canvas>
+      <p>Пусть эта роза напоминает тебе о том,
+        насколько ты особенна для меня.</p>
+      <button onclick="nextPage(4)">Самое главное 💌</button>
+    </section>
+
+    <section class="page" id="page4">
+      <h1>Василиса, ❤️</h1>
+      <div class="heart">♥</div>
+      <div class="letter final-letter">
+        <p>Я тебя очень сильно люблю.</p>
+        <p>Я верю, что люди, которые созданы друг для друга,
+        должны вместе проходить даже самые тяжёлые испытания.</p>
+        <p>Ты человек, без которого я не представляю свою жизнь.</p>
+        <h2>Ты очень дорога мне ❤️</h2>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
