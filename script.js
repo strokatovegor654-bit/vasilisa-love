@@ -163,3 +163,48 @@
 
   draw();
 })();
+// Открытие фотографий на весь экран
+(function () {
+  const gallery = document.querySelector(".photo-gallery");
+
+  if (!gallery) return;
+
+  const viewer = document.createElement("div");
+  viewer.className = "photo-viewer";
+
+  const fullImage = document.createElement("img");
+  fullImage.alt = "Наше воспоминание";
+
+  const closeButton = document.createElement("div");
+  closeButton.className = "close-viewer";
+  closeButton.textContent = "✕";
+
+  viewer.appendChild(fullImage);
+  viewer.appendChild(closeButton);
+  document.body.appendChild(viewer);
+
+  gallery.querySelectorAll("img").forEach(function (photo) {
+    photo.addEventListener("click", function () {
+      fullImage.src = photo.src;
+      viewer.classList.add("open");
+    });
+  });
+
+  function closeViewer() {
+    viewer.classList.remove("open");
+  }
+
+  closeButton.addEventListener("click", closeViewer);
+
+  viewer.addEventListener("click", function (event) {
+    if (event.target === viewer) {
+      closeViewer();
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeViewer();
+    }
+  });
+})();
