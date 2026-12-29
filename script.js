@@ -1,6 +1,5 @@
 
 (function () {
-  // Переходы между страницами
   function showPage(number) {
     document.querySelectorAll(".page").forEach(function (page) {
       page.classList.remove("active");
@@ -8,29 +7,28 @@
 
     const target = document.getElementById("page" + number);
     if (target) target.classList.add("active");
+
+    if (number === 3) roseStart = null;
   }
 
   window.nextPage = showPage;
 
-  const envelope = document.getElementById("envelope");
-
-  if (envelope) {
-    envelope.addEventListener("click", function () {
-      document.getElementById("letter").style.display = "block";
-    });
-  }
-
   const startButton = document.getElementById("startButton");
-
   if (startButton) {
     startButton.addEventListener("click", function () {
       showPage(2);
     });
   }
 
+  const envelope = document.getElementById("envelope");
+  if (envelope) {
+    envelope.addEventListener("click", function () {
+      document.getElementById("letter").style.display = "block";
+    });
+  }
+
   // Звёздное небо
   const stars = document.getElementById("stars");
-
   if (stars) {
     for (let i = 0; i < 130; i++) {
       const star = document.createElement("div");
@@ -42,8 +40,10 @@
     }
   }
 
-  // РОЗА ИЗ СЛОВ ЛЮБВИ
+  // 🌹 РОЗА, КОТОРАЯ РАСКРЫВАЕТСЯ
   const canvas = document.getElementById("roseCanvas");
+
+  let roseStart = null;
 
   if (canvas) {
     const ctx = canvas.getContext("2d");
@@ -58,229 +58,250 @@
       "사랑해"
     ];
 
-    const pinkColors = [
-      "#ff8be8",
-      "#f6b4ff",
-      "#d98aff",
-      "#ffb5e9",
-      "#c77dff",
-      "#f4d0ff"
-    ];
+    const petals = [];
 
-    const greenColors = [
-      "#6dffc0",
-      "#55db9b",
-      "#a0ffd0"
-    ];
-
-    const particles = [];
-
-    function addWord(x, y, color, size, delay, rotation) {
-      particles.push({
-        x: x,
-        y: y,
-        startX: Math.random() * 600,
-        startY: Math.random() * 500,
-        word: words[Math.floor(Math.random() * words.length)],
-        color: color,
-        size: size,
-        delay: delay,
-        rotation: rotation || 0,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
-
-    // Лепестки розы
-    function makePetal(angle, radius, length, width, layer) {
-      const stepX = 34;
-      const stepY = 12;
-
-      for (let x = -length / 2; x <= length / 2; x += stepX) {
-        for (let y = -width / 2; y <= width / 2; y += stepY) {
-          const shape =
-            (x * x) / (length * length / 4) +
-            (y * y) / (width * width / 4);
-
-          if (shape > 0.82) continue;
-
-          const targetX =
-            300 +
-            Math.cos(angle) * (radius + x) -
-            Math.sin(angle) * y;
-
-          const targetY =
-            175 +
-            (Math.sin(angle) * (radius + x) +
-            Math.cos(angle) * y) * 0.82;
-
-          addWord(
-            targetX,
-            targetY,
-            pinkColors[Math.floor(Math.random() * pinkColors.length)],
-            7 + Math.random() * 1.5,
-            layer * 350 + Math.random() * 500,
-            angle * 0.25
-          );
-        }
-      }
-    }
-
-    // Внутренние и внешние слои лепестков
     const layers = [
-      { count: 6, radius: 5, length: 75, width: 35 },
-      { count: 8, radius: 25, length: 95, width: 38 },
-      { count: 10, radius: 48, length: 105, width: 35 },
-      { count: 12, radius: 70, length: 100, width: 31 }
+      { count: 5, length: 60, width: 36, radius: 5, delay: 0 },
+      { count: 7, length: 82, width: 43, radius: 12, delay: 350 },
+      { count: 9, length: 105, width: 49, radius: 22, delay: 700 }
     ];
 
-    layers.forEach(function (layer, index) {
+    layers.forEach(function (layer, layerIndex) {
       for (let i = 0; i < layer.count; i++) {
-        const angle =
-          (i / layer.count) * Math.PI * 2 + index * 0.22;
-
-        makePetal(
-          angle,
-          layer.radius,
-          layer.length,
-          layer.width,
-          index
-        );
+        petals.push({
+          angle: i * Math.PI * 2 / layer.count +
+            layerIndex * 0.24,
+          length: layer.length,
+          width: layer.width,
+          radius: layer.radius,
+          delay: layer.delay + i * 95,
+          color: layerIndex
+        });
       }
     });
 
-    // Внутренний бутон
-    for (let i = 0; i < 32; i++) {
-      const angle = i * 0.55;
-      const radius = 5 + i * 1.1;
-
-      addWord(
-        300 + Math.cos(angle) * radius,
-        175 + Math.sin(angle) * radius * 0.8,
-        "#ffd4ff",
-        8,
-        100,
-        angle
-      );
+    function ease(t) {
+      return 1 - Math.pow(1 - t, 3);
     }
 
-    // Стебель из слов
-    for (let y = 0; y < 175; y += 14) {
-      const x = 300 + Math.sin(y * 0.018) * 12;
-
-      addWord(
-        x,
-        260 + y,
-        greenColors[Math.floor(Math.random() * greenColors.length)],
-        8,
-        1200 + y * 2,
-        -0.15
+    function petalPath(length, width) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(
+        -width * 0.9, -length * 0.25,
+        -width * 0.85, -length * 0.85,
+        0, -length
       );
+      ctx.bezierCurveTo(
+        width * 0.85, -length * 0.85,
+        width * 0.9, -length * 0.25,
+        0, 0
+      );
+      ctx.closePath();
     }
 
-    // Листья из слов
-    function makeLeaf(side) {
-      for (let x = 0; x <= 75; x += 22) {
-        for (let y = -22; y <= 22; y += 12) {
-          const shape =
-            (x * x) / (75 * 75) +
-            (y * y) / (22 * 22);
+    function drawPetal(petal, elapsed) {
+      const progress = ease(Math.max(0, Math.min(
+        1, (elapsed - petal.delay) / 1900
+      )));
 
-          if (shape > 1) continue;
+      if (progress <= 0) return;
 
-          addWord(
-            300 + side * (x + 5),
-            340 + x * 0.38 + y,
-            greenColors[Math.floor(Math.random() * greenColors.length)],
-            7.5,
-            1800 + x * 3,
-            side * 0.3
-          );
-        }
+      const length = petal.length * (0.12 + progress * 0.88);
+      const width = petal.width * (0.12 + progress * 0.88);
+      const radius = petal.radius * progress;
+      const angle = petal.angle * progress;
+
+      const cx = 300 + Math.cos(angle) * radius;
+      const cy = 175 + Math.sin(angle) * radius * 0.72;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle + Math.PI / 2);
+      ctx.scale(0.35 + progress * 0.65, 0.35 + progress * 0.65);
+
+      petalPath(length, width);
+
+      const gradient = ctx.createLinearGradient(0, 0, 0, -length);
+      gradient.addColorStop(0, "#a52b91");
+      gradient.addColorStop(0.35, "#e64ab9");
+      gradient.addColorStop(0.75, "#ff9be8");
+      gradient.addColorStop(1, "#ffe0ff");
+
+      ctx.fillStyle = gradient;
+      ctx.shadowColor = "#f34bdb";
+      ctx.shadowBlur = 17;
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(255,220,255,0.65)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Слова внутри каждого лепестка
+      ctx.save();
+      petalPath(length, width);
+      ctx.clip();
+
+      ctx.globalAlpha = progress * 0.9;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "bold 8px Georgia";
+      ctx.fillStyle = "#fff0ff";
+
+      for (let y = -14; y > -length + 8; y -= 13) {
+        const word = words[
+          Math.floor(Math.abs(y / 13 + petal.angle * 10)) % words.length
+        ];
+
+        ctx.fillText(word, 0, y);
       }
+
+      ctx.restore();
+
+      // Светлая прожилка лепестка
+      ctx.beginPath();
+      ctx.moveTo(0, -5);
+      ctx.quadraticCurveTo(-3, -length * 0.5, 0, -length + 7);
+      ctx.strokeStyle = "rgba(255,225,255,0.35)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.restore();
     }
 
-    makeLeaf(-1);
-    makeLeaf(1);
+    function drawStem(elapsed) {
+      const progress = ease(Math.max(0, Math.min(1, (elapsed - 900) / 1800)));
 
-    // Анимация формирования розы
-    let startTime = null;
+      ctx.save();
+      ctx.globalAlpha = progress;
 
-    function draw(timestamp) {
-      if (!startTime) startTime = timestamp;
+      const gradient = ctx.createLinearGradient(290, 240, 310, 460);
+      gradient.addColorStop(0, "#a0ffc8");
+      gradient.addColorStop(1, "#168c60");
 
-      const elapsed = timestamp - startTime;
+      ctx.beginPath();
+      ctx.moveTo(300, 235);
+      ctx.bezierCurveTo(280, 310, 320, 385, 300, 465);
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 7;
+      ctx.lineCap = "round";
+      ctx.shadowColor = "#47ffad";
+      ctx.shadowBlur = 15;
+      ctx.stroke();
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Мягкое свечение за розой
-      const glow = ctx.createRadialGradient(
-        300, 180, 5,
-        300, 180, 180
-      );
-
-      glow.addColorStop(0, "rgba(204, 100, 255, 0.18)");
-      glow.addColorStop(0.55, "rgba(176, 65, 255, 0.08)");
-      glow.addColorStop(1, "rgba(100, 20, 180, 0)");
-
-      ctx.fillStyle = glow;
-      ctx.fillRect(100, 0, 400, 420);
-
-      const sway = Math.sin(elapsed * 0.0007) * 2;
-
-      particles.forEach(function (p) {
-        const localTime = elapsed - p.delay;
-        const progress = Math.max(0, Math.min(1, localTime / 1600));
-
-        if (progress <= 0) return;
-
-        const eased = 1 - Math.pow(1 - progress, 3);
-
-        const x =
-          p.startX + (p.x - p.startX) * eased +
-          Math.sin(elapsed * 0.0015 + p.phase) * 0.6;
-
-        const y =
-          p.startY + (p.y - p.startY) * eased;
-
-        const shimmer =
-          0.78 + Math.sin(elapsed * 0.002 + p.phase) * 0.22;
-
+      // Листья
+      [-1, 1].forEach(function (side, index) {
         ctx.save();
-        ctx.translate(x + sway, y);
-        ctx.rotate(p.rotation);
+        ctx.translate(300, 345 + index * 35);
+        ctx.rotate(side * 0.65);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(side * 55, -45, side * 95, -8);
+        ctx.quadraticCurveTo(side * 60, 35, 0, 0);
 
-        ctx.globalAlpha = progress * shimmer;
-        ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 9;
-        ctx.font = "bold " + p.size + "px Georgia";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(p.word, 0, 0);
+        const leafGradient = ctx.createLinearGradient(0, -25, 0, 25);
+        leafGradient.addColorStop(0, "#a6ffd1");
+        leafGradient.addColorStop(1, "#159f68");
 
+        ctx.fillStyle = leafGradient;
+        ctx.shadowColor = "#42ffad";
+        ctx.shadowBlur = 15;
+        ctx.fill();
+
+        ctx.strokeStyle = "#c2ffdf";
+        ctx.lineWidth = 1;
+        ctx.stroke();
         ctx.restore();
       });
 
-      ctx.globalAlpha = 1;
-      ctx.shadowBlur = 0;
+      ctx.restore();
+    }
 
-      // Летающие звёздочки
-      for (let i = 0; i < 24; i++) {
-        const angle = elapsed * 0.00025 + i * Math.PI * 2 / 24;
-        const radius = 160 + Math.sin(elapsed * 0.001 + i) * 12;
+    function drawParticles(elapsed) {
+      for (let i = 0; i < 35; i++) {
+        const angle = elapsed * 0.00022 + i * 0.65;
+        const radius = 145 + Math.sin(elapsed * 0.001 + i) * 20;
 
         const x = 300 + Math.cos(angle) * radius;
-        const y = 185 + Math.sin(angle) * radius * 0.75;
+        const y = 175 + Math.sin(angle) * radius * 0.8;
 
         ctx.beginPath();
-        ctx.arc(x, y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = "#e9b5ff";
-        ctx.shadowColor = "#d879ff";
-        ctx.shadowBlur = 12;
+        ctx.arc(x, y, 1.2 + Math.sin(elapsed * 0.003 + i) * 0.7, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 ? "#ffb5f2" : "#c99aff";
+        ctx.shadowColor = "#e879ff";
+        ctx.shadowBlur = 15;
         ctx.fill();
       }
+    }
 
-      ctx.shadowBlur = 0;
+    function draw(timestamp) {
+      if (roseStart === null) roseStart = timestamp;
+
+      const elapsed = timestamp - roseStart;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Космическое сияние за цветком
+      const glow = ctx.createRadialGradient(300, 175, 5, 300, 175, 190);
+      glow.addColorStop(0, "rgba(255,70,210,0.24)");
+      glow.addColorStop(0.5, "rgba(160,60,255,0.12)");
+      glow.addColorStop(1, "rgba(100,20,180,0)");
+
+      ctx.fillStyle = glow;
+      ctx.fillRect(90, 0, 420, 420);
+
+      // Стебель и раскрывающиеся лепестки
+      drawStem(elapsed);
+
+      const sway = Math.sin(elapsed * 0.0008) * 0.025;
+
+      ctx.save();
+      ctx.translate(300, 175);
+      ctx.rotate(sway);
+      ctx.translate(-300, -175);
+
+      petals.forEach(function (petal) {
+        drawPetal(petal, elapsed);
+      });
+
+      // Сияющая сердцевина
+      const centerProgress = ease(Math.max(0, Math.min(1, (elapsed - 1500) / 1200)));
+
+      if (centerProgress > 0) {
+        ctx.save();
+        ctx.globalAlpha = centerProgress;
+        ctx.beginPath();
+        ctx.arc(300, 175, 13 + Math.sin(elapsed * 0.003) * 2, 0, Math.PI * 2);
+
+        const center = ctx.createRadialGradient(296, 170, 1, 300, 175, 18);
+        center.addColorStop(0, "#fff8ff");
+        center.addColorStop(0.5, "#ff9be9");
+        center.addColorStop(1, "#bd36c9");
+
+        ctx.fillStyle = center;
+        ctx.shadowColor = "#ff75e8";
+        ctx.shadowBlur = 25;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      drawParticles(elapsed);
+
+      // Финальная надпись
+      if (elapsed > 5000) {
+        const alpha = Math.min(1, (elapsed - 5000) / 1200);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.textAlign = "center";
+        ctx.font = "italic 17px Georgia";
+        ctx.fillStyle = "#ffd0f4";
+        ctx.shadowColor = "#ff54ce";
+        ctx.shadowBlur = 15;
+        ctx.fillText("Моя любовь к тебе бесконечна ❤️", 300, 490);
+        ctx.restore();
+      }
 
       requestAnimationFrame(draw);
     }
@@ -288,7 +309,7 @@
     requestAnimationFrame(draw);
   }
 
-  // Открытие фотографий на весь экран
+  // Просмотр фотографий
   const gallery = document.querySelector(".photo-gallery");
 
   if (gallery) {
