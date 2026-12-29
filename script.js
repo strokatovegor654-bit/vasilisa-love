@@ -485,5 +485,25 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") closeViewer();
     });
+  }  // МУЗЫКА
+  const music = document.getElementById("loveMusic");
+  const musicButton = document.getElementById("musicButton");
+
+  if (music && musicButton) {
+    musicButton.addEventListener("click", async function () {
+      if (music.paused) {
+        try {
+          await music.play();
+          musicButton.textContent = "♫ ❤️";
+          musicButton.setAttribute("aria-label", "Поставить музыку на паузу");
+        } catch (error) {
+          alert("Не удалось запустить музыку. Проверь файл love.mp3.");
+        }
+      } else {
+        music.pause();
+        musicButton.textContent = "♡ 🎵";
+        musicButton.setAttribute("aria-label", "Включить музыку");
+      }
+    });
   }
 })();
