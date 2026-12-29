@@ -122,3 +122,43 @@
     height: 230px;
   }
 }
+/* Компактная галерея для iPhone */
+#page5 {
+  padding: 8px 10px;
+}
+
+#page5 h1 {
+  font-size: 27px;
+  margin: 5px 0;
+}
+
+#page5 p {
+  font-size: 16px;
+  line-height: 1.3;
+  margin: 7px auto;
+}
+
+.photo-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 10px auto;
+  width: 100%;
+  max-width: 280px;
+}
+
+.photo-gallery img {
+  width: 100%;
+  height: 125px;
+  object-fit: contain;
+  padding: 3px;
+  border: 2px solid #ff9ac7;
+  border-radius: 12px;
+}
+
+#page5 button {
+  margin-top: 8px;
+  padding: 11px 20px;
+  font-size: 15px;
+}
