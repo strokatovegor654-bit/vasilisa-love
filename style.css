@@ -1,81 +1,210 @@
-/* Романтическая фотогалерея */
-.photo-gallery {
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+  background: #080314;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: white;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at center, #351047, #090414 70%, #020106);
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 8px white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 18px;
-  margin: 20px auto;
-  width: 100%;
-  max-width: 340px;
+  justify-content: center;
+  padding: 25px 15px;
 }
 
-.photo-gallery img {
+.page {
+  display: none;
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  padding: 30px 20px;
+  animation: appear 1s ease;
+}
+
+.page.active {
   display: block;
-  width: 100%;
-  height: 260px;
-  object-fit: contain;
-  border: 2px solid #ff9ac7;
-  border-radius: 18px;
-  padding: 5px;
-  background: #ffffff12;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 46px);
+  line-height: 1.3;
+  color: #ffd5e8;
+  text-shadow: 0 0 18px #ff4d9d;
+}
+
+.subtitle {
+  color: #ff91c4;
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+p {
+  font-size: 20px;
+  line-height: 1.7;
+  color: #ffe4ef;
+}
+
+.heart {
+  font-size: 75px;
+  color: #ff438d;
+  text-shadow: 0 0 25px #ff438d;
+  animation: heartbeat 1.2s infinite;
+  margin: 20px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+button {
+  margin-top: 25px;
+  padding: 15px 25px;
+  border: 1px solid #ff9ac7;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff4f9a, #a52c83);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
   box-shadow: 0 0 20px #ff4f9a66;
-  animation: appear 1.2s ease;
+  transition: .3s;
 }
 
-@media (max-width: 500px) {
-  .photo-gallery {
-    max-width: 290px;
-    gap: 14px;
-  }
-
-  .photo-gallery img {
-    height: 220px;
-  }
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px #ff4f9a;
 }
-/* Новая романтическая галерея */
+
+.envelope {
+  font-size: 100px;
+  cursor: pointer;
+  margin: 30px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.letter {
+  display: none;
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 25px;
+  border: 1px solid #ff8cbd;
+  border-radius: 20px;
+  background: #ffffff12;
+  box-shadow: 0 0 25px #ff4f9a33;
+  font-size: 20px;
+  line-height: 1.8;
+  color: #ffe4ef;
+  animation: appear 1s ease;
+}
+
+.final-letter {
+  display: block;
+}
+
+.final-letter h2 {
+  color: #ff9ac7;
+  text-shadow: 0 0 15px #ff4f9a;
+}
+
+#roseCanvas {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  margin: 10px auto;
+  background: transparent;
+  filter: drop-shadow(0 0 22px #ff289655);
+}
+
+/* Галерея фотографий */
 #page5 {
-  padding: 20px 12px;
+  padding: 10px;
 }
 
 #page5 h1 {
-  font-size: 34px;
-  margin-bottom: 12px;
+  font-size: 30px;
+  margin: 5px 0 10px;
 }
 
 #page5 p {
-  font-size: 20px;
-  line-height: 1.5;
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 8px auto;
 }
 
 .photo-gallery {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 8px;
+  margin: 12px auto;
   width: 100%;
-  max-width: 440px;
-  margin: 25px auto;
+  max-width: 300px;
 }
 
 .photo-gallery img {
   display: block;
   width: 100%;
-  height: 260px;
+  height: 115px;
   object-fit: contain;
-  padding: 5px;
+  padding: 3px;
   border: 2px solid #ff9ac7;
-  border-radius: 20px;
+  border-radius: 12px;
   background: #ffffff12;
-  box-shadow: 0 0 25px #ff4f9a66;
+  box-shadow: 0 0 18px #ff4f9a66;
   cursor: pointer;
-  transition: transform .3s;
 }
 
-.photo-gallery img:active {
-  transform: scale(.97);
-}
-
-/* Просмотр фотографии на весь экран */
+/* Просмотр фотографии */
 .photo-viewer {
   display: none;
   position: fixed;
@@ -109,56 +238,28 @@
   cursor: pointer;
 }
 
+#page5 button {
+  margin-top: 10px;
+}
+
 @media (max-width: 500px) {
+  .page {
+    padding: 20px 10px;
+  }
+
+  p {
+    font-size: 17px;
+  }
+
   #page5 h1 {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   #page5 p {
-    font-size: 19px;
+    font-size: 18px;
   }
 
   .photo-gallery img {
-    height: 230px;
+    height: 110px;
   }
-}
-/* Компактная галерея для iPhone */
-#page5 {
-  padding: 8px 10px;
-}
-
-#page5 h1 {
-  font-size: 27px;
-  margin: 5px 0;
-}
-
-#page5 p {
-  font-size: 16px;
-  line-height: 1.3;
-  margin: 7px auto;
-}
-
-.photo-gallery {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin: 10px auto;
-  width: 100%;
-  max-width: 280px;
-}
-
-.photo-gallery img {
-  width: 100%;
-  height: 125px;
-  object-fit: contain;
-  padding: 3px;
-  border: 2px solid #ff9ac7;
-  border-radius: 12px;
-}
-
-#page5 button {
-  margin-top: 8px;
-  padding: 11px 20px;
-  font-size: 15px;
 }
