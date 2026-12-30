@@ -445,4 +445,11 @@ button:hover {
   font-size: 20px;
   font-style: italic;
 }
+/* Сердечко только на странице галереи */
+.gallery-secret {
+  display: none;
+}
 
+#page5.active .gallery-secret {
+  display: block;
+}
