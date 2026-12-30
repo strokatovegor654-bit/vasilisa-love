@@ -363,3 +363,100 @@ button:hover {
   font-size: 20px;
   font-style: italic;
 }
+/* СЕКРЕТНОЕ СЕРДЕЧКО */
+#secretLove {
+  position: relative;
+  z-index: 1000;
+}
+
+#secretOpen {
+  position: fixed;
+  right: 18px;
+  bottom: 95px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ff4f9a, #8e35b9);
+  color: white;
+  font-size: 30px;
+  box-shadow: 0 0 25px #ff4f9aaa;
+  animation: secretPulse 1.5s infinite;
+}
+
+#secretOpen span {
+  font-size: 11px;
+}
+
+@keyframes secretPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+#secretModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(5, 0, 15, .94);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+#secretModal.secret-visible {
+  display: flex;
+  animation: secretAppear .6s ease;
+}
+
+@keyframes secretAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.secret-paper {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 22px;
+  border: 1px solid #ff9ac7;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #421451, #160722);
+  box-shadow: 0 0 40px #ff4f9a99;
+  color: #ffe5f1;
+  text-align: center;
+}
+
+.secret-paper h2 {
+  color: #ffacd1;
+  font-size: 27px;
+}
+
+.secret-paper p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.secret-icon {
+  font-size: 55px;
+}
+
+#secretClose {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 30px;
+}
+
+.secret-end {
+  margin-top: 25px;
+  color: #ffacd1;
+  font-size: 20px;
+  font-style: italic;
+}
