@@ -109,7 +109,7 @@
 
   <script src="script.js"></script>
 
-  <script>
+<script>
 const secretOpen = document.getElementById("secretOpen");
 const secretModal = document.getElementById("secretModal");
 const secretClose = document.getElementById("secretClose");
@@ -120,46 +120,46 @@ function createSecretHeart() {
   const paper = document.querySelector(".secret-paper");
   if (!paper) return;
 
-  const heart = document.createElement("div");
+  const heart = document.createElement("span");
+  heart.className = "secret-particle";
+  heart.textContent = ["💗", "💕", "❤️", "✨"][
+    Math.floor(Math.random() * 4)
+  ];
 
-  heart.textContent = ["💗", "💕", "❤️", "✨"][Math.floor(Math.random() * 4)];
-
-  heart.style.position = "absolute";
-  heart.style.left = Math.random() * 85 + "%";
-  heart.style.bottom = "0px";
-  heart.style.fontSize = "25px";
-  heart.style.pointerEvents = "none";
-  heart.style.zIndex = "9999";
-  heart.style.transition = "transform 3s ease, opacity 3s ease";
+  heart.style.left = (5 + Math.random() * 85) + "%";
+  heart.style.animationDuration = (3 + Math.random() * 2) + "s";
 
   paper.appendChild(heart);
 
-  requestAnimationFrame(() => {
-    heart.style.transform = "translateY(-350px) rotate(360deg)";
-    heart.style.opacity = "0";
-  });
-
-  setTimeout(() => heart.remove(), 3100);
+  setTimeout(() => heart.remove(), 5500);
 }
 
-secretOpen.addEventListener("click", () => {
+secretOpen.addEventListener("click", function () {
   secretModal.classList.add("secret-visible");
 
   clearInterval(heartTimer);
-  createSecretHeart();
-  heartTimer = setInterval(createSecretHeart, 400);
+
+  for (let i = 0; i < 8; i++) {
+    setTimeout(createSecretHeart, i * 150);
+  }
+
+  heartTimer = setInterval(createSecretHeart, 450);
 });
 
 function closeSecretLetter() {
   secretModal.classList.remove("secret-visible");
   clearInterval(heartTimer);
+
+  document.querySelectorAll(".secret-particle").forEach(el => el.remove());
 }
 
 secretClose.addEventListener("click", closeSecretLetter);
 
-secretModal.addEventListener("click", (event) => {
+secretModal.addEventListener("click", function(event) {
   if (event.target === secretModal) {
     closeSecretLetter();
   }
 });
 </script>
+</body>
+</html>
