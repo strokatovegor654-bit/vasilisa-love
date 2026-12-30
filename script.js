@@ -1,4 +1,3 @@
-
 (function () {
   let roseStart = null;
 
@@ -37,9 +36,6 @@
   function updateSecretsVisibility() {
     const gallery = document.getElementById("page5");
     const secret = document.getElementById("secretLove");
-    const secondSecret = document.querySelector(
-      '#page5 > button[onclick*="buildLoveHeart"]'
-    );
 
     const isGalleryActive = gallery &&
       gallery.classList.contains("active");
@@ -48,14 +44,6 @@
       secret.style.setProperty(
         "display",
         isGalleryActive ? "block" : "none",
-        "important"
-      );
-    }
-
-    if (secondSecret) {
-      secondSecret.style.setProperty(
-        "display",
-        isGalleryActive ? "inline-block" : "none",
         "important"
       );
     }
@@ -696,28 +684,3 @@ function nextReason() {
 
 window.showReason = showReason;
 window.nextReason = nextReason;
-
-
-// ДОБАВЛЯЕМ КНОПКУ НА ПОСЛЕДНЮЮ СТРАНИЦУ
-document.addEventListener("DOMContentLoaded", function () {
-  const finalPage = document.getElementById("page4");
-
-  if (!finalPage) return;
-
-  if (document.getElementById("openReasonsButton")) return;
-
-  const button = document.createElement("button");
-
-  button.id = "openReasonsButton";
-  button.className = "reasons-button";
-  button.textContent = "Ещё 100 причин, почему я тебя люблю 💗";
-
-  button.onclick = function () {
-    if (typeof window.nextPage === "function") {
-      window.nextPage(7);
-      showReason(0);
-    }
-  };
-
-  finalPage.appendChild(button);
-});
