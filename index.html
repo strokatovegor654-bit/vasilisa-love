@@ -91,5 +91,60 @@
   ♡ 🎵
 </button>
   <script src="script.js"></script>
+  <!-- СЕКРЕТНОЕ ПОСЛАНИЕ -->
+<div id="secretLove">
+  <button id="secretOpen">
+    💗
+    <span>У меня есть секрет для тебя...</span>
+  </button>
+
+  <div id="secretModal">
+    <div class="secret-paper">
+      <button id="secretClose">×</button>
+
+      <div class="secret-icon">💌</div>
+
+      <h2>Милая ❤️</h2>
+
+      <p>
+        Если ты нашла это послание, знай:
+        ты — одно из самых прекрасных событий
+        в моей жизни.
+      </p>
+
+      <p>
+        Я хочу создавать с тобой воспоминания,
+        смеяться, преодолевать трудности и
+        встречать каждый новый день рядом с тобой.
+      </p>
+
+      <p>
+        Я выбираю тебя. Сегодня, завтра и всегда. ❤️
+      </p>
+
+      <div class="secret-end">С любовью ❤️</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const secretOpen = document.getElementById("secretOpen");
+  const secretModal = document.getElementById("secretModal");
+  const secretClose = document.getElementById("secretClose");
+
+  secretOpen.addEventListener("click", () => {
+    secretModal.classList.add("secret-visible");
+  });
+
+  secretClose.addEventListener("click", () => {
+    secretModal.classList.remove("secret-visible");
+  });
+
+  secretModal.addEventListener("click", (e) => {
+    if (e.target === secretModal) {
+      secretModal.classList.remove("secret-visible");
+    }
+  });
+</script>
 </body>
 </html>
