@@ -453,3 +453,19 @@ button:hover {
 #page5.active .gallery-secret {
   display: block;
 }
+/* Секретное сердечко — только галерея */
+#secretLove {
+  display: none !important;
+}
+
+#page5.active #secretLove {
+  display: block !important;
+}
+
+#secretOpen {
+  position: relative !important;
+  margin: 25px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
