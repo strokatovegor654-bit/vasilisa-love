@@ -497,3 +497,36 @@ button:hover {
     opacity: 0;
   }
 }
+
+/* ЛЕТАЮЩИЕ СЕРДЕЧКИ В СЕКРЕТНОМ ПИСЬМЕ */
+
+.secret-paper {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.secret-particle {
+  position: absolute !important;
+  bottom: -35px !important;
+  z-index: 50 !important;
+  display: block !important;
+  pointer-events: none !important;
+  font-size: 25px !important;
+  animation: loveFloating 4s ease-out forwards !important;
+}
+
+@keyframes loveFloating {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.5);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-420px) rotate(360deg) scale(1.4);
+    opacity: 0;
+  }
+}
