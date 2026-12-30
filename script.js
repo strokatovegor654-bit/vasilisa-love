@@ -505,5 +505,24 @@
         musicButton.setAttribute("aria-label", "Включить музыку");
       }
     });
-  }
+  }// СЕКРЕТНОЕ ПИСЬМО
+const secretHeart = document.getElementById("secretHeart");
+const secretLetter = document.getElementById("secretLetter");
+const closeSecret = document.getElementById("closeSecret");
+
+if (secretHeart && secretLetter && closeSecret) {
+  secretHeart.addEventListener("click", function () {
+    secretLetter.classList.add("open");
+  });
+
+  closeSecret.addEventListener("click", function () {
+    secretLetter.classList.remove("open");
+  });
+
+  secretLetter.addEventListener("click", function (event) {
+    if (event.target === secretLetter) {
+      secretLetter.classList.remove("open");
+    }
+  });
+}
 })();
