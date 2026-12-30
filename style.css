@@ -636,3 +636,20 @@ main > .page.active {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.2); }
 }
+
+/* КНОПКА 100 ПРИЧИН */
+#page4 button.reasons-button {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 9999;
+  margin: 25px auto !important;
+  padding: 16px 25px;
+  background: linear-gradient(135deg, #ff4f9a, #a832e8);
+  color: white;
+  border: 1px solid #ffb6dc;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
