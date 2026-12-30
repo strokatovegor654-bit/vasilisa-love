@@ -519,3 +519,43 @@ button:hover {
   line-height: 1.7;
   margin-top: 15px;
 }
+/* СЕРДЦЕ ИЗ СОТЕН СЛОВ */
+
+#wordHeart {
+  width: 100%;
+  max-width: 520px;
+  height: 390px;
+  margin: 15px auto;
+  position: relative;
+  overflow: hidden;
+  filter: drop-shadow(0 0 15px #ff42c8);
+}
+
+.love-word {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #ff9de2;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-shadow: 0 0 8px #ff42c8, 0 0 15px #a855f7;
+  animation: wordGlow 2s infinite alternate;
+}
+
+@keyframes wordGlow {
+  from {
+    opacity: .65;
+    text-shadow: 0 0 5px #ff42c8;
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 15px #ff42c8, 0 0 22px #a855f7;
+  }
+}
+
+.heart-message {
+  color: #ffd5ed;
+  text-shadow: 0 0 15px #ff4f9a;
+  font-size: 18px;
+}
