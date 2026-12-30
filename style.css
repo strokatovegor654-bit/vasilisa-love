@@ -370,15 +370,13 @@ button:hover {
 }
 
 #secretOpen {
-  position: fixed;
-  right: 18px;
-  bottom: 95px;
+  position: relative !important;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  padding: 12px;
-  border: none;
+  margin: 25px auto;
+  padding: 12px 20px;
+  border: 1px solid #ff9ac7;
   border-radius: 20px;
   background: linear-gradient(135deg, #ff4f9a, #8e35b9);
   color: white;
@@ -388,33 +386,26 @@ button:hover {
 }
 
 #secretOpen span {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 @keyframes secretPulse {
-  0%, 100% { transform: scale(1); }
   50% { transform: scale(1.1); }
 }
 
 #secretModal {
-  display: none;
+  display: none !important;
   position: fixed;
   inset: 0;
-  z-index: 2000;
-  background: rgba(5, 0, 15, .94);
+  z-index: 99999;
+  background: rgba(5, 0, 15, .95);
   align-items: center;
   justify-content: center;
   padding: 18px;
 }
 
 #secretModal.secret-visible {
-  display: flex;
-  animation: secretAppear .6s ease;
-}
-
-@keyframes secretAppear {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  display: flex !important;
 }
 
 .secret-paper {
@@ -425,18 +416,12 @@ button:hover {
   border: 1px solid #ff9ac7;
   border-radius: 25px;
   background: linear-gradient(145deg, #421451, #160722);
-  box-shadow: 0 0 40px #ff4f9a99;
   color: #ffe5f1;
   text-align: center;
-}
-
-.secret-paper h2 {
-  color: #ffacd1;
-  font-size: 27px;
+  box-shadow: 0 0 40px #ff4f9a99;
 }
 
 .secret-paper p {
-  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -448,8 +433,8 @@ button:hover {
   position: absolute;
   top: 8px;
   right: 12px;
-  border: none;
   background: transparent;
+  border: none;
   color: white;
   font-size: 30px;
 }
@@ -460,3 +445,4 @@ button:hover {
   font-size: 20px;
   font-style: italic;
 }
+
