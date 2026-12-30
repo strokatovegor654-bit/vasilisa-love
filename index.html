@@ -110,48 +110,56 @@
   <script src="script.js"></script>
 
   <script>
-  const secretOpen = document.getElementById("secretOpen");
-  const secretModal = document.getElementById("secretModal");
-  const secretClose = document.getElementById("secretClose");
+const secretOpen = document.getElementById("secretOpen");
+const secretModal = document.getElementById("secretModal");
+const secretClose = document.getElementById("secretClose");
 
-  let heartInterval;
+let heartTimer = null;
 
-  function createSecretHeart() {
-    const paper = document.querySelector(".secret-paper");
-    if (!paper) return;
+function createSecretHeart() {
+  const paper = document.querySelector(".secret-paper");
+  if (!paper) return;
 
-    const heart = document.createElement("span");
-    heart.className = "secret-particle";
-    heart.textContent = ["💗", "💕", "❤️", "✨"][Math.floor(Math.random() * 4)];
+  const heart = document.createElement("div");
 
-    heart.style.left = Math.random() * 90 + "%";
-    heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+  heart.textContent = ["💗", "💕", "❤️", "✨"][Math.floor(Math.random() * 4)];
 
-    paper.appendChild(heart);
+  heart.style.position = "absolute";
+  heart.style.left = Math.random() * 85 + "%";
+  heart.style.bottom = "0px";
+  heart.style.fontSize = "25px";
+  heart.style.pointerEvents = "none";
+  heart.style.zIndex = "9999";
+  heart.style.transition = "transform 3s ease, opacity 3s ease";
 
-    setTimeout(() => heart.remove(), 5000);
-  }
+  paper.appendChild(heart);
 
-  secretOpen.addEventListener("click", function () {
-    secretModal.classList.add("secret-visible");
-
-    heartInterval = setInterval(createSecretHeart, 350);
+  requestAnimationFrame(() => {
+    heart.style.transform = "translateY(-350px) rotate(360deg)";
+    heart.style.opacity = "0";
   });
 
-  function closeSecretLetter() {
-    secretModal.classList.remove("secret-visible");
-    clearInterval(heartInterval);
+  setTimeout(() => heart.remove(), 3100);
+}
 
-    document.querySelectorAll(".secret-particle").forEach(heart => {
-      heart.remove();
-    });
+secretOpen.addEventListener("click", () => {
+  secretModal.classList.add("secret-visible");
+
+  clearInterval(heartTimer);
+  createSecretHeart();
+  heartTimer = setInterval(createSecretHeart, 400);
+});
+
+function closeSecretLetter() {
+  secretModal.classList.remove("secret-visible");
+  clearInterval(heartTimer);
+}
+
+secretClose.addEventListener("click", closeSecretLetter);
+
+secretModal.addEventListener("click", (event) => {
+  if (event.target === secretModal) {
+    closeSecretLetter();
   }
-
-  secretClose.addEventListener("click", closeSecretLetter);
-
-  secretModal.addEventListener("click", function (event) {
-    if (event.target === secretModal) {
-      closeSecretLetter();
-    }
-  });
+});
 </script>
