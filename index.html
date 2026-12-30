@@ -174,5 +174,92 @@ secretModal.addEventListener("click", event => {
   }
 });
 </script>
+  <script>
+(function () {
+  const canvas = document.getElementById("loveHeartCanvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+
+  const words = [
+    "Я тебя люблю",
+    "I love you",
+    "Je t'aime",
+    "Te amo",
+    "Ich liebe dich",
+    "Ti amo",
+    "Я тебя люблю",
+    "愛してる",
+    "사랑해",
+    "Я тебя люблю",
+    "Eu te amo",
+    "Люблю тебя",
+    "Я тебя люблю"
+  ];
+
+  let frame = 0;
+
+  function drawHeart() {
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    const pulse = 1 + Math.sin(frame * 0.045) * 0.035;
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(pulse, pulse);
+
+    ctx.beginPath();
+    ctx.moveTo(0, 175);
+    ctx.bezierCurveTo(-40, 125, -260, 15, -260, -105);
+    ctx.bezierCurveTo(-260, -245, -65, -245, 0, -115);
+    ctx.bezierCurveTo(65, -245, 260, -245, 260, -105);
+    ctx.bezierCurveTo(260, 15, 40, 125, 0, 175);
+    ctx.closePath();
+
+    ctx.save();
+    ctx.clip();
+
+    for (let y = -220; y < 190; y += 24) {
+      for (let x = -290; x < 290; x += 95) {
+        const index = Math.abs(
+          Math.floor(x / 95) + Math.floor(y / 24) + frame
+        ) % words.length;
+
+        const glow = Math.sin(frame * 0.04 + x * 0.02 + y * 0.03);
+
+        ctx.font = "bold 13px Georgia";
+        ctx.textAlign = "center";
+
+        ctx.fillStyle = glow > 0
+          ? "#ff9de2"
+          : "#c99aff";
+
+        ctx.shadowColor = "#ff42c8";
+        ctx.shadowBlur = 12;
+
+        ctx.fillText(words[index], x, y);
+      }
+    }
+
+    ctx.restore();
+
+    ctx.strokeStyle = "#ff9de2";
+    ctx.lineWidth = 3;
+    ctx.shadowColor = "#ff35c5";
+    ctx.shadowBlur = 25;
+    ctx.stroke();
+
+    ctx.restore();
+
+    frame++;
+    requestAnimationFrame(drawHeart);
+  }
+
+  drawHeart();
+})();
+</script>
 </body>
 </html>
