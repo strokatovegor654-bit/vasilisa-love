@@ -525,4 +525,25 @@ if (secretHeart && secretLetter && closeSecret) {
     }
   });
 }
+  // Показываем секретное сердечко только в галерее
+function updateSecretHeart() {
+  const secret = document.getElementById("secretLove");
+  if (!secret) return;
+
+  const gallery = document.getElementById("page5");
+
+  secret.style.display =
+    gallery && gallery.classList.contains("active")
+      ? "block"
+      : "none";
+}
+
+updateSecretHeart();
+
+// Проверяем переходы между страницами
+document.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => {
+    setTimeout(updateSecretHeart, 100);
+  });
+});
 })();
