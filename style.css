@@ -559,3 +559,27 @@ button:hover {
   text-shadow: 0 0 15px #ff4f9a;
   font-size: 18px;
 }
+/* ПОКАЗЫВАЕМ ТОЛЬКО АКТИВНУЮ СТРАНИЦУ */
+main > .page {
+  display: none !important;
+}
+
+main > .page.active {
+  display: block !important;
+}
+
+/* ОБА СЕКРЕТА — ТОЛЬКО В ГАЛЕРЕЕ */
+#secretLove,
+#page5 > button[onclick*="buildLoveHeart"] {
+  display: none !important;
+}
+
+#page5.active #secretLove,
+#page5.active > button[onclick*="buildLoveHeart"] {
+  display: flex !important;
+}
+
+/* Кнопка признания тоже только в галерее */
+#page5.active > button[onclick*="nextPage(4)"] {
+  display: inline-block !important;
+}
