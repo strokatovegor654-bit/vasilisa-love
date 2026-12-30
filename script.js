@@ -11,6 +11,8 @@
     const target = document.getElementById("page" + number);
     if (target) target.classList.add("active");
 
+    updateSecretsVisibility();
+
     if (number === 3) roseStart = null;
   }
 
@@ -30,6 +32,46 @@
       if (letter) letter.style.display = "block";
     });
   }
+
+  // УПРАВЛЕНИЕ ВИДИМОСТЬЮ СЕКРЕТОВ
+  function updateSecretsVisibility() {
+    const gallery = document.getElementById("page5");
+    const secret = document.getElementById("secretLove");
+    const secondSecret = document.querySelector(
+      '#page5 > button[onclick*="buildLoveHeart"]'
+    );
+
+    const isGalleryActive = gallery &&
+      gallery.classList.contains("active");
+
+    if (secret) {
+      secret.style.setProperty(
+        "display",
+        isGalleryActive ? "block" : "none",
+        "important"
+      );
+    }
+
+    if (secondSecret) {
+      secondSecret.style.setProperty(
+        "display",
+        isGalleryActive ? "inline-block" : "none",
+        "important"
+      );
+    }
+  }
+
+  // СЛЕДИМ ЗА ПЕРЕКЛЮЧЕНИЕМ СТРАНИЦ
+  const pageObserver = new MutationObserver(updateSecretsVisibility);
+
+  document.querySelectorAll(".page").forEach(function (page) {
+    pageObserver.observe(page, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+  });
+
+  updateSecretsVisibility();
 
   // ЗВЁЗДНОЕ НЕБО
   const stars = document.getElementById("stars");
@@ -171,8 +213,8 @@
         const y = -row * 10.5;
         const t = row / rows;
 
-        // Сужение к верхушке лепестка
-        const rowWidth = width * (0.25 + Math.sin(t * Math.PI) * 0.8);
+        const rowWidth =
+          width * (0.25 + Math.sin(t * Math.PI) * 0.8);
 
         const word = words[
           (row + petal.index + petal.layer) % words.length
@@ -181,7 +223,8 @@
         const repeat = Math.max(1, Math.ceil(rowWidth / 38));
 
         for (let j = -repeat; j <= repeat; j++) {
-          const x = j * 38 + Math.sin(row * 0.6 + time * 0.0002) * 2;
+          const x =
+            j * 38 + Math.sin(row * 0.6 + time * 0.0002) * 2;
 
           if (Math.abs(x) < rowWidth) {
             ctx.fillStyle = j % 2 === 0
@@ -211,7 +254,8 @@
       const length = petal.length * open;
       const width = petal.width * open;
 
-      const sway = Math.sin(elapsed * 0.0006 + petal.index) * 0.018;
+      const sway =
+        Math.sin(elapsed * 0.0006 + petal.index) * 0.018;
 
       const radius = petal.radius * progress;
       const cx = 300 + Math.sin(petal.angle) * radius;
@@ -241,7 +285,6 @@
       ctx.lineWidth = 1.1;
       ctx.stroke();
 
-      // СЛОВА ФОРМИРУЮТ ПОВЕРХНОСТЬ
       drawWords(petal, length, width, progress, elapsed);
 
       // СВЕТЛАЯ ПРОЖИЛКА
@@ -298,7 +341,7 @@
         ctx.restore();
       }
 
-      // Спираль из слов в сердцевине
+      // СПИРАЛЬ ИЗ СЛОВ В СЕРДЦЕВИНЕ
       ctx.save();
       ctx.rotate(elapsed * 0.00008);
 
@@ -369,12 +412,14 @@
     function drawMagic(elapsed) {
       particles.forEach(function (p) {
         const angle = p.angle + elapsed * p.speed;
-        const radius = p.radius + Math.sin(elapsed * 0.001 + p.phase) * 9;
+        const radius =
+          p.radius + Math.sin(elapsed * 0.001 + p.phase) * 9;
 
         const x = 300 + Math.cos(angle) * radius;
         const y = 185 + Math.sin(angle) * radius * 0.72;
 
-        const alpha = 0.4 + (Math.sin(elapsed * 0.002 + p.phase) + 1) * 0.3;
+        const alpha =
+          0.4 + (Math.sin(elapsed * 0.002 + p.phase) + 1) * 0.3;
 
         ctx.beginPath();
         ctx.arc(x, y, p.size, 0, Math.PI * 2);
@@ -396,7 +441,10 @@
       ctx.clearRect(0, 0, W, H);
 
       // СИЯНИЕ ЗА ЦВЕТКОМ
-      const glow = ctx.createRadialGradient(300, 185, 5, 300, 185, 210);
+      const glow = ctx.createRadialGradient(
+        300, 185, 5, 300, 185, 210
+      );
+
       glow.addColorStop(0, "rgba(255,70,210,0.23)");
       glow.addColorStop(0.5, "rgba(150,55,255,0.12)");
       glow.addColorStop(1, "rgba(100,20,180,0)");
@@ -434,7 +482,7 @@
         ctx.shadowBlur = 16;
 
         ctx.fillText(
-          "Моя любовь к тебе бесконечна, Василиса ❤️",
+          "Моя любовь к тебе бесконечна, милая ❤️",
           300, 490
         );
 
@@ -485,7 +533,9 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") closeViewer();
     });
-  }  // МУЗЫКА
+  }
+
+  // МУЗЫКА
   const music = document.getElementById("loveMusic");
   const musicButton = document.getElementById("musicButton");
 
@@ -495,84 +545,22 @@
         try {
           await music.play();
           musicButton.textContent = "♫ ❤️";
-          musicButton.setAttribute("aria-label", "Поставить музыку на паузу");
+          musicButton.setAttribute(
+            "aria-label",
+            "Поставить музыку на паузу"
+          );
         } catch (error) {
           alert("Не удалось запустить музыку. Проверь файл love.mp3.");
         }
       } else {
         music.pause();
         musicButton.textContent = "♡ 🎵";
-        musicButton.setAttribute("aria-label", "Включить музыку");
+        musicButton.setAttribute(
+          "aria-label",
+          "Включить музыку"
+        );
       }
     });
-  }// СЕКРЕТНОЕ ПИСЬМО
-const secretHeart = document.getElementById("secretHeart");
-const secretLetter = document.getElementById("secretLetter");
-const closeSecret = document.getElementById("closeSecret");
+  }
 
-if (secretHeart && secretLetter && closeSecret) {
-  secretHeart.addEventListener("click", function () {
-    secretLetter.classList.add("open");
-  });
-
-  closeSecret.addEventListener("click", function () {
-    secretLetter.classList.remove("open");
-  });
-
-  secretLetter.addEventListener("click", function (event) {
-    if (event.target === secretLetter) {
-      secretLetter.classList.remove("open");
-    }
-  });
-}
-  // Показываем секретное сердечко только в галерее
-function updateSecretHeart() {
-  const secret = document.getElementById("secretLove");
-  if (!secret) return;
-
-  const gallery = document.getElementById("page5");
-
-  secret.style.display =
-    gallery && gallery.classList.contains("active")
-      ? "block"
-      : "none";
-}
-
-updateSecretHeart();
-
-// Проверяем переходы между страницами
-document.querySelectorAll("button").forEach(button => {
-  button.addEventListener("click", () => {
-    setTimeout(updateSecretHeart, 100);
-  });
-});
-  // Управление секретным сердечком
-function showSecretOnlyInGallery() {
-  const secret = document.getElementById("secretLove");
-  const gallery = document.getElementById("page5");
-
-  if (!secret || !gallery) return;
-
-  secret.style.setProperty(
-    "display",
-    gallery.classList.contains("active") ? "block" : "none",
-    "important"
-  );
-}
-
-// Следим за переключением страниц
-const galleryObserver = new MutationObserver(() => {
-  showSecretOnlyInGallery();
-});
-
-const galleryPage = document.getElementById("page5");
-
-if (galleryPage) {
-  galleryObserver.observe(galleryPage, {
-    attributes: true,
-    attributeFilter: ["class"]
-  });
-}
-
-showSecretOnlyInGallery();
 })();
