@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -51,17 +50,20 @@ main {
   padding: 25px 15px;
 }
 
+main > .page {
+  display: none !important;
+}
+
+main > .page.active {
+  display: block !important;
+}
+
 .page {
-  display: none;
   width: 100%;
   max-width: 760px;
   text-align: center;
   padding: 30px 20px;
   animation: appear 1s ease;
-}
-
-.page.active {
-  display: block;
 }
 
 @keyframes appear {
@@ -165,7 +167,8 @@ button:hover {
   filter: drop-shadow(0 0 22px #ff289655);
 }
 
-/* Галерея фотографий */
+/* ГАЛЕРЕЯ */
+
 #page5 {
   padding: 10px;
 }
@@ -204,7 +207,6 @@ button:hover {
   cursor: pointer;
 }
 
-/* Просмотр фотографии */
 .photo-viewer {
   display: none;
   position: fixed;
@@ -242,27 +244,8 @@ button:hover {
   margin-top: 10px;
 }
 
-@media (max-width: 500px) {
-  .page {
-    padding: 20px 10px;
-  }
+/* МУЗЫКА */
 
-  p {
-    font-size: 17px;
-  }
-
-  #page5 h1 {
-    font-size: 28px;
-  }
-
-  #page5 p {
-    font-size: 18px;
-  }
-
-  .photo-gallery img {
-    height: 110px;
-  }
-}
 .music-button {
   position: fixed;
   right: 18px;
@@ -283,90 +266,17 @@ button:hover {
   from { box-shadow: 0 0 10px #ff4f9a66; }
   to { box-shadow: 0 0 28px #ff4f9a; }
 }
+
 /* СЕКРЕТНОЕ ПИСЬМО */
-.secret-heart {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  margin: 22px auto;
-  padding: 12px 25px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  color: #ff9ac7;
-  font-size: 38px;
-  animation: heartbeat 1.3s infinite;
-}
 
-.secret-heart span {
-  font-size: 13px;
-  letter-spacing: 1px;
-}
-
-.secret-letter {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background: rgba(5, 0, 15, .94);
-}
-
-.secret-letter.open {
-  display: flex;
-  animation: appear .7s ease;
-}
-
-.secret-letter-card {
-  position: relative;
-  width: 100%;
-  max-width: 430px;
-  padding: 35px 22px;
-  border: 1px solid #ff9ac7;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #351047, #10051f);
-  box-shadow: 0 0 35px #ff4f9a88;
-}
-
-.secret-letter-card h2 {
-  color: #ffd5e8;
-  text-shadow: 0 0 15px #ff4f9a;
-}
-
-.secret-letter-card p {
-  font-size: 17px;
-  line-height: 1.6;
-}
-
-.secret-envelope {
-  font-size: 55px;
-}
-
-.close-secret {
-  position: absolute;
-  top: 5px;
-  right: 12px;
-  margin: 0;
-  padding: 5px 12px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  font-size: 30px;
-}
-
-.secret-signature {
-  margin-top: 20px;
-  color: #ff9ac7;
-  font-size: 20px;
-  font-style: italic;
-}
-/* СЕКРЕТНОЕ СЕРДЕЧКО */
 #secretLove {
+  display: none !important;
   position: relative;
   z-index: 1000;
+}
+
+#page5.active #secretLove {
+  display: block !important;
 }
 
 #secretOpen {
@@ -402,6 +312,7 @@ button:hover {
   align-items: center;
   justify-content: center;
   padding: 18px;
+  overflow: hidden;
 }
 
 #secretModal.secret-visible {
@@ -437,6 +348,9 @@ button:hover {
   border: none;
   color: white;
   font-size: 30px;
+  margin: 0;
+  padding: 5px 12px;
+  box-shadow: none;
 }
 
 .secret-end {
@@ -444,35 +358,6 @@ button:hover {
   color: #ffacd1;
   font-size: 20px;
   font-style: italic;
-}
-/* Сердечко только на странице галереи */
-.gallery-secret {
-  display: none;
-}
-
-#page5.active .gallery-secret {
-  display: block;
-}
-/* Секретное сердечко — только галерея */
-#secretLove {
-  display: none !important;
-}
-
-#page5.active #secretLove {
-  display: block !important;
-}
-
-#secretOpen {
-  position: relative !important;
-  margin: 25px auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-/* ЛЕТАЮЩИЕ СЕРДЕЧКИ */
-#secretModal {
-  position: fixed;
-  overflow: hidden;
 }
 
 .secret-particle {
@@ -488,38 +373,14 @@ button:hover {
     transform: translateY(0) scale(.5) rotate(0deg);
     opacity: 0;
   }
-  20% {
-    opacity: 1;
-  }
+  20% { opacity: 1; }
   100% {
     transform: translateY(-75vh) scale(1.3) rotate(360deg);
     opacity: 0;
   }
 }
-/* СЕКРЕТНОЕ СЕРДЦЕ ИЗ СЛОВ */
 
-#loveHeartCanvas {
-  display: block;
-  width: 100%;
-  max-width: 600px;
-  height: auto;
-  margin: 0 auto;
-  filter: drop-shadow(0 0 25px #ff42b5);
-}
-
-.magic-star-button {
-  background: linear-gradient(135deg, #a52cbb, #ff4f9a);
-  animation: secretPulse 2s infinite;
-}
-
-.heart-message {
-  color: #ffd5ed;
-  text-shadow: 0 0 15px #ff4f9a;
-  font-size: 19px;
-  line-height: 1.7;
-  margin-top: 15px;
-}
-/* СЕРДЦЕ ИЗ СОТЕН СЛОВ */
+/* СЕРДЦЕ ИЗ СЛОВ */
 
 #wordHeart {
   width: 100%;
@@ -558,103 +419,12 @@ button:hover {
   color: #ffd5ed;
   text-shadow: 0 0 15px #ff4f9a;
   font-size: 18px;
-}
-/* ПОКАЗЫВАЕМ ТОЛЬКО АКТИВНУЮ СТРАНИЦУ */
-main > .page {
-  display: none !important;
+  line-height: 1.7;
+  margin-top: 15px;
 }
 
-main > .page.active {
-  display: block !important;
-}
+/* 100 ПРИЧИН */
 
-/* ОБА СЕКРЕТА — ТОЛЬКО В ГАЛЕРЕЕ */
-#secretLove,
-#page5 > button[onclick*="buildLoveHeart"] {
-  display: none !important;
-}
-
-#page5.active #secretLove,
-#page5.active > button[onclick*="buildLoveHeart"] {
-  display: flex !important;
-}
-
-/* Кнопка признания тоже только в галерее */
-#page5.active > button[onclick*="nextPage(4)"] {
-  display: inline-block !important;
-}
-
-/* СТРАНИЦА 7 — 100 ПРИЧИН */
-#page7 {
-  display: none;
-  text-align: center;
-}
-
-#page7.active {
-  display: block !important;
-}
-
-#page7 .reasons-card {
-  position: relative;
-  max-width: 500px;
-  margin: 30px auto;
-  padding: 30px 20px;
-  border: 1px solid #ff80bd;
-  border-radius: 25px;
-  background: linear-gradient(145deg, #351044, #160722);
-  box-shadow: 0 0 30px #ff4f9a66;
-  color: #ffe5f1;
-}
-
-#page7 .reason-number {
-  color: #ff9acb;
-  font-size: 20px;
-  margin-bottom: 20px;
-}
-
-#page7 .reason-heart {
-  font-size: 45px;
-  animation: reasonPulse 1.5s infinite;
-}
-
-#page7 .reason-text {
-  min-height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 21px;
-  line-height: 1.5;
-  margin: 20px 0;
-  color: white;
-}
-
-#page7 button {
-  margin: 12px auto;
-}
-
-@keyframes reasonPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.2); }
-}
-
-/* КНОПКА 100 ПРИЧИН */
-#page4 button.reasons-button {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  position: relative;
-  z-index: 9999;
-  margin: 25px auto !important;
-  padding: 16px 25px;
-  background: linear-gradient(135deg, #ff4f9a, #a832e8);
-  color: white;
-  border: 1px solid #ffb6dc;
-  border-radius: 30px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-/* СТРАНИЦА 100 ПРИЧИН */
 #page7 {
   text-align: center;
 }
@@ -665,7 +435,6 @@ main > .page.active {
   max-width: 500px;
   margin: 30px auto;
   padding: 30px 20px;
-  box-sizing: border-box;
   border: 1px solid #ff80bd;
   border-radius: 25px;
   background: linear-gradient(145deg, #351044, #160722);
@@ -704,10 +473,45 @@ main > .page.active {
 }
 
 @keyframes reasonPulse {
-  0%, 100% {
-    transform: scale(1);
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+/* КНОПКА 100 ПРИЧИН */
+
+#page4 button.reasons-button {
+  display: block;
+  position: relative;
+  z-index: 10;
+  margin: 25px auto;
+  padding: 16px 25px;
+  background: linear-gradient(135deg, #ff4f9a, #a832e8);
+  color: white;
+  border: 1px solid #ffb6dc;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  animation: secretPulse 2s infinite;
+}
+
+@media (max-width: 500px) {
+  .page {
+    padding: 20px 10px;
   }
-  50% {
-    transform: scale(1.2);
+
+  p {
+    font-size: 17px;
+  }
+
+  #page5 h1 {
+    font-size: 28px;
+  }
+
+  #page5 p {
+    font-size: 18px;
+  }
+
+  .photo-gallery img {
+    height: 110px;
   }
 }
