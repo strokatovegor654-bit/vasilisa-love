@@ -7,25 +7,20 @@
   <title>Для тебя, милая ❤️</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
   <div class="stars" id="stars"></div>
 
   <main>
 
-    <!-- СТРАНИЦА 1 -->
     <section class="page active" id="page1">
       <div class="subtitle">✦ ОСОБЕННЫЙ СЮРПРИЗ ✦</div>
       <h1>Маленький сюрприз для значимого человека в моей жизни ❤️</h1>
       <div class="heart">♥</div>
       <p>Для тебя, милая...</p>
-      <button id="startButton">
-        Начнём наше путешествие ✨
-      </button>
+      <button id="startButton">Начнём наше путешествие ✨</button>
     </section>
 
-    <!-- СТРАНИЦА 2 -->
     <section class="page" id="page2">
       <h1>Привет, милая 💗</h1>
       <div class="envelope" id="envelope">💌</div>
@@ -33,12 +28,9 @@
         Я приготовил для тебя кое-что особенное.
         Ты даже не представляешь, насколько ты дорога мне.
       </div>
-      <button onclick="nextPage(3)">
-        Продолжить ❤️
-      </button>
+      <button onclick="nextPage(3)">Продолжить ❤️</button>
     </section>
 
-    <!-- СТРАНИЦА 3 -->
     <section class="page" id="page3">
       <h1>Немного для тебя 🌹</h1>
       <canvas id="roseCanvas" width="600" height="500"></canvas>
@@ -46,14 +38,10 @@
         Пусть эта роза напоминает тебе о том,
         насколько ты особенна для меня.
       </p>
-      <button onclick="nextPage(5)">
-        Самое главное 💌
-      </button>
+      <button onclick="nextPage(5)">Самое главное 💌</button>
     </section>
 
-    <!-- СТРАНИЦА 5: ГАЛЕРЕЯ -->
     <section class="page" id="page5">
-
       <h1>Наши моменты ❤️</h1>
       <p>Каждое воспоминание с тобой — особенное.</p>
 
@@ -63,15 +51,11 @@
         <img src="IMG_8150.jpeg" alt="Наше воспоминание">
       </div>
 
-      <p>
-        И я хочу, чтобы таких моментов было ещё очень много. 💗
-      </p>
+      <p>И я хочу, чтобы таких моментов было ещё очень много. 💗</p>
 
-      <!-- СЕКРЕТНОЕ ПИСЬМО -->
       <div id="secretLove">
         <button id="secretOpen" type="button">
-          💗
-          <span>Маленький секрет для тебя</span>
+          💗 <span>Маленький секрет для тебя</span>
         </button>
 
         <div id="secretModal">
@@ -79,23 +63,16 @@
             <button id="secretClose" type="button">×</button>
             <div class="secret-icon">💌</div>
             <h2>Милая ❤️</h2>
-
             <p>
               Если ты нашла это послание, знай:
-              ты — одно из самых прекрасных событий
-              в моей жизни.
+              ты — одно из самых прекрасных событий в моей жизни.
             </p>
-
             <p>
               Я хочу создавать с тобой воспоминания,
-              смеяться, преодолевать трудности и
-              встречать каждый новый день рядом с тобой.
+              смеяться, преодолевать трудности и встречать
+              каждый новый день рядом с тобой.
             </p>
-
-            <p>
-              Я выбираю тебя. Сегодня, завтра и всегда. ❤️
-            </p>
-
+            <p>Я выбираю тебя. Сегодня, завтра и всегда. ❤️</p>
             <div class="secret-end">С любовью ❤️</div>
           </div>
         </div>
@@ -105,107 +82,71 @@
         ✨ Открыть ещё один секрет ✨
       </button>
 
-      <button onclick="nextPage(4)">
-        Моё признание ❤️
-      </button>
-
+      <button onclick="nextPage(4)">Моё признание ❤️</button>
     </section>
 
-    <!-- СТРАНИЦА 6: СЕРДЦЕ ИЗ СЛОВ -->
     <section class="page" id="page6">
-
       <h1>Для тебя, милая ❤️</h1>
       <p>Одни чувства — тысячи языков...</p>
-
       <div id="wordHeart"></div>
-
       <p class="heart-message">
         На всех языках мира я буду находить новые способы
         сказать тебе: я тебя люблю, милая ❤️
       </p>
-
-      <button onclick="nextPage(4)">
-        Обнять тебя словами ❤️
-      </button>
-
+      <button onclick="nextPage(4)">Обнять тебя словами ❤️</button>
     </section>
 
-    <!-- СТРАНИЦА 4: ПРИЗНАНИЕ -->
     <section class="page" id="page4">
-
       <h1>Для тебя, милая ❤️</h1>
       <div class="heart">♥</div>
 
       <div class="letter final-letter">
         <p>Я тебя очень сильно люблю.</p>
-
         <p>
           Я верю, что люди, которые созданы друг для друга,
           должны вместе проходить даже самые тяжёлые испытания.
         </p>
-
-        <p>
-          Ты человек, без которого я не представляю свою жизнь.
-        </p>
-
+        <p>Ты человек, без которого я не представляю свою жизнь.</p>
         <h2>Ты очень дорога мне ❤️</h2>
       </div>
 
-      <!-- ПЕРЕХОД К 100 ПРИЧИНАМ -->
+      <!-- КНОПКА 100 ПРИЧИН -->
       <button onclick="nextPage(7); showReason(0)">
         Ещё 100 причин, почему я тебя люблю 💗
       </button>
-
     </section>
 
-    <!-- СТРАНИЦА 7: 100 ПРИЧИН -->
+    <!-- НОВАЯ СТРАНИЦА -->
     <section class="page" id="page7">
-
       <h1>100 причин, почему я тебя люблю ❤️</h1>
-
-      <p>
-        И даже сотни причин не хватит,
-        чтобы описать всё, что я чувствую к тебе...
-      </p>
+      <p>И даже сотни причин не хватит, чтобы описать мои чувства...</p>
 
       <div class="reasons-card">
-
-        <div class="reason-number" id="reasonNumber">
-          Причина №1
-        </div>
-
+        <div class="reason-number" id="reasonNumber">Причина №1</div>
         <div class="reason-heart">💗</div>
-
         <div class="reason-text" id="reasonText">
           Потому что ты делаешь мой мир прекраснее.
         </div>
-
         <button id="nextReason" type="button" onclick="nextReason()">
           Следующая причина 💕
         </button>
-
       </div>
 
       <p class="reasons-bottom">
         И это только начало нашей истории... ❤️
       </p>
 
-      <button onclick="nextPage(4)">
-        Вернуться к признанию ❤️
-      </button>
-
+      <button onclick="nextPage(4)">Вернуться к признанию ❤️</button>
     </section>
 
   </main>
 
-  <!-- МУЗЫКА -->
   <audio id="loveMusic" src="love.mp3" preload="auto" loop></audio>
 
   <button id="musicButton" class="music-button" aria-label="Включить музыку">
     ♡ 🎵
   </button>
 
-  <!-- ОСНОВНОЙ СКРИПТ -->
   <script src="script.js"></script>
 
   <!-- СЕКРЕТНОЕ ПИСЬМО -->
@@ -218,24 +159,18 @@
 
     function createSecretHeart() {
       const heart = document.createElement("span");
-
       heart.className = "secret-particle";
-
       heart.textContent = ["💗", "💕", "❤️", "✨"][
         Math.floor(Math.random() * 4)
       ];
-
       heart.style.left = (5 + Math.random() * 90) + "%";
       heart.style.bottom = "10%";
-
       secretModal.appendChild(heart);
-
       setTimeout(() => heart.remove(), 4000);
     }
 
     secretOpen.addEventListener("click", () => {
       secretModal.classList.add("secret-visible");
-
       clearInterval(heartTimer);
 
       for (let i = 0; i < 12; i++) {
@@ -247,9 +182,7 @@
 
     function closeSecretLetter() {
       secretModal.classList.remove("secret-visible");
-
       clearInterval(heartTimer);
-
       secretModal.querySelectorAll(".secret-particle")
         .forEach(heart => heart.remove());
     }
@@ -257,9 +190,7 @@
     secretClose.addEventListener("click", closeSecretLetter);
 
     secretModal.addEventListener("click", event => {
-      if (event.target === secretModal) {
-        closeSecretLetter();
-      }
+      if (event.target === secretModal) closeSecretLetter();
     });
   </script>
 
@@ -267,24 +198,15 @@
   <script>
     function buildLoveHeart() {
       const container = document.getElementById("wordHeart");
-
       if (!container) return;
 
       container.innerHTML = "";
 
       const words = [
-        "Я тебя люблю",
-        "I love you",
-        "Je t'aime",
-        "Te amo",
-        "Ich liebe dich",
-        "Ti amo",
-        "愛してる",
-        "사랑해",
-        "Eu te amo",
-        "Люблю тебя",
-        "Я тебя люблю",
-        "I love you"
+        "Я тебя люблю", "I love you", "Je t'aime",
+        "Te amo", "Ich liebe dich", "Ti amo",
+        "愛してる", "사랑해", "Eu te amo",
+        "Люблю тебя"
       ];
 
       const width = container.clientWidth || 320;
@@ -292,26 +214,15 @@
 
       for (let y = -1.3; y <= 1.3; y += 0.075) {
         for (let x = -1.3; x <= 1.3; x += 0.075) {
-
           const a = x * x + y * y - 1;
 
-          if (a * a * a - x * x * y * y * y > 0) {
-            continue;
-          }
+          if (a * a * a - x * x * y * y * y > 0) continue;
 
           const word = document.createElement("span");
-
           word.className = "love-word";
-
-          word.textContent =
-            words[Math.floor(Math.random() * words.length)];
-
-          word.style.left =
-            (width / 2 + x * width * 0.37) + "px";
-
-          word.style.top =
-            (height / 2 - y * height * 0.37) + "px";
-
+          word.textContent = words[Math.floor(Math.random() * words.length)];
+          word.style.left = (width / 2 + x * width * 0.37) + "px";
+          word.style.top = (height / 2 - y * height * 0.37) + "px";
           container.appendChild(word);
         }
       }
@@ -446,12 +357,7 @@
     }
 
     function nextReason() {
-      if (currentReason === 99) {
-        showReason(0);
-        return;
-      }
-
-      showReason(currentReason + 1);
+      showReason(currentReason === 99 ? 0 : currentReason + 1);
     }
   </script>
 
