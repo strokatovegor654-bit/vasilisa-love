@@ -9,22 +9,30 @@
 </head>
 
 <body>
+
   <div class="stars" id="stars"></div>
 
   <main>
 
-    <!-- ПЕРВАЯ СТРАНИЦА -->
+    <!-- СТРАНИЦА 1 -->
     <section class="page active" id="page1">
       <div class="subtitle">✦ ОСОБЕННЫЙ СЮРПРИЗ ✦</div>
+
       <h1>Маленький сюрприз для значимого человека в моей жизни ❤️</h1>
+
       <div class="heart">♥</div>
+
       <p>Для тебя, милая...</p>
-      <button id="startButton">Начнём наше путешествие ✨</button>
+
+      <button id="startButton">
+        Начнём наше путешествие ✨
+      </button>
     </section>
 
-    <!-- ВТОРАЯ СТРАНИЦА -->
+    <!-- СТРАНИЦА 2 -->
     <section class="page" id="page2">
       <h1>Привет, милая 💗</h1>
+
       <div class="envelope" id="envelope">💌</div>
 
       <div class="letter" id="letter">
@@ -32,12 +40,15 @@
         Ты даже не представляешь, насколько ты дорога мне.
       </div>
 
-      <button onclick="nextPage(3)">Продолжить ❤️</button>
+      <button onclick="nextPage(3)">
+        Продолжить ❤️
+      </button>
     </section>
 
-    <!-- ТРЕТЬЯ СТРАНИЦА -->
+    <!-- СТРАНИЦА 3 -->
     <section class="page" id="page3">
       <h1>Немного для тебя 🌹</h1>
+
       <canvas id="roseCanvas" width="600" height="500"></canvas>
 
       <p>
@@ -45,37 +56,44 @@
         насколько ты особенна для меня.
       </p>
 
-      <button onclick="nextPage(5)">Самое главное 💌</button>
+      <button onclick="nextPage(5)">
+        Самое главное 💌
+      </button>
     </section>
 
-    <!-- ГАЛЕРЕЯ -->
-    <section class="page" id="page6">
-  <h1>Для тебя, милая ❤️</h1>
-  <p>Одни чувства — тысячи языков...</p>
+    <!-- СТРАНИЦА 5: ГАЛЕРЕЯ -->
+    <section class="page" id="page5">
 
-  <div id="wordHeart"></div>
+      <h1>Наши моменты ❤️</h1>
 
-  <p class="heart-message">
-    На всех языках мира я буду находить новые способы
-    сказать тебе: я тебя люблю, милая ❤️
-  </p>
+      <p>Каждое воспоминание с тобой — особенное.</p>
 
-  <button onclick="nextPage(4)">
-    Обнять тебя словами ❤️
-  </button>
-</section>
+      <div class="photo-gallery">
+        <img src="IMG_7602.jpeg" alt="Наше воспоминание">
+        <img src="IMG_8151.jpeg" alt="Наше воспоминание">
+        <img src="IMG_8150.jpeg" alt="Наше воспоминание">
+      </div>
+
+      <p>
+        И я хочу, чтобы таких моментов было ещё очень много. 💗
+      </p>
+
       <!-- СЕКРЕТНОЕ ПИСЬМО -->
       <div id="secretLove">
+
         <button id="secretOpen" type="button">
           💗
           <span>Маленький секрет для тебя</span>
         </button>
 
         <div id="secretModal">
+
           <div class="secret-paper">
+
             <button id="secretClose" type="button">×</button>
 
             <div class="secret-icon">💌</div>
+
             <h2>Милая ❤️</h2>
 
             <p>
@@ -95,29 +113,30 @@
             </p>
 
             <div class="secret-end">С любовью ❤️</div>
+
           </div>
         </div>
       </div>
 
-      <!-- ПЕРЕХОД К НОВОМУ СЕКРЕТУ -->
-      <button onclick="nextPage(6); setTimeout(drawLoveHeart, 200)">
+      <!-- НОВЫЙ СЕКРЕТ -->
+      <button onclick="nextPage(6); setTimeout(buildLoveHeart, 200)">
         ✨ Открыть ещё один секрет ✨
       </button>
 
-      <button onclick="nextPage(4)">Моё признание ❤️</button>
+      <button onclick="nextPage(4)">
+        Моё признание ❤️
+      </button>
+
     </section>
 
-    <!-- НОВАЯ СТРАНИЦА С СЕРДЦЕМ -->
+    <!-- СТРАНИЦА 6: СЕРДЦЕ ИЗ СЛОВ -->
     <section class="page" id="page6">
+
       <h1>Для тебя, милая ❤️</h1>
 
       <p>Одни чувства — тысячи языков...</p>
 
-      <canvas
-        id="loveHeartCanvas"
-        width="600"
-        height="500">
-      </canvas>
+      <div id="wordHeart"></div>
 
       <p class="heart-message">
         На всех языках мира я буду находить новые способы
@@ -127,15 +146,18 @@
       <button onclick="nextPage(4)">
         Обнять тебя словами ❤️
       </button>
+
     </section>
 
-    <!-- ФИНАЛЬНОЕ ПРИЗНАНИЕ -->
+    <!-- СТРАНИЦА 4: ПРИЗНАНИЕ -->
     <section class="page" id="page4">
+
       <h1>Для тебя, милая ❤️</h1>
 
       <div class="heart">♥</div>
 
       <div class="letter final-letter">
+
         <p>Я тебя очень сильно люблю.</p>
 
         <p>
@@ -148,6 +170,7 @@
         </p>
 
         <h2>Ты очень дорога мне ❤️</h2>
+
       </div>
     </section>
 
@@ -160,10 +183,10 @@
     ♡ 🎵
   </button>
 
-  <!-- ОСНОВНОЙ СКРИПТ САЙТА -->
+  <!-- ОСНОВНОЙ СКРИПТ -->
   <script src="script.js"></script>
 
-  <!-- СЕКРЕТНОЕ ПИСЬМО И ЛЕТАЮЩИЕ СЕРДЕЧКИ -->
+  <!-- СЕКРЕТНОЕ ПИСЬМО -->
   <script>
     const secretOpen = document.getElementById("secretOpen");
     const secretModal = document.getElementById("secretModal");
@@ -175,6 +198,7 @@
       const heart = document.createElement("span");
 
       heart.className = "secret-particle";
+
       heart.textContent = ["💗", "💕", "❤️", "✨"][
         Math.floor(Math.random() * 4)
       ];
@@ -201,6 +225,7 @@
 
     function closeSecretLetter() {
       secretModal.classList.remove("secret-visible");
+
       clearInterval(heartTimer);
 
       secretModal.querySelectorAll(".secret-particle")
@@ -218,16 +243,12 @@
 
   <!-- СЕРДЦЕ ИЗ СЛОВ -->
   <script>
-    let loveHeartAnimationStarted = false;
+    function buildLoveHeart() {
+      const container = document.getElementById("wordHeart");
 
-    function drawLoveHeart() {
-      const canvas = document.getElementById("loveHeartCanvas");
+      if (!container) return;
 
-      if (!canvas || loveHeartAnimationStarted) return;
-
-      loveHeartAnimationStarted = true;
-
-      const ctx = canvas.getContext("2d");
+      container.innerHTML = "";
 
       const words = [
         "Я тебя люблю",
@@ -244,115 +265,36 @@
         "I love you"
       ];
 
-      let frame = 0;
+      const width = container.clientWidth || 320;
+      const height = 390;
 
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let y = -1.3; y <= 1.3; y += 0.075) {
+        for (let x = -1.3; x <= 1.3; x += 0.075) {
 
-        const pulse = 1 + Math.sin(frame * 0.045) * 0.035;
+          const a = x * x + y * y - 1;
 
-        ctx.save();
-        ctx.translate(300, 250);
-        ctx.scale(pulse, pulse);
-
-        for (let y = -1.3; y <= 1.3; y += 0.13) {
-          for (let x = -1.3; x <= 1.3; x += 0.13) {
-
-            const a = x * x + y * y - 1;
-            const inside =
-              a * a * a - x * x * y * y * y <= 0;
-
-            if (!inside) continue;
-
-            const index = Math.abs(
-              Math.floor(x * 10) +
-              Math.floor(y * 10) +
-              frame
-            ) % words.length;
-
-            ctx.save();
-
-            ctx.translate(x * 145, -y * 145);
-
-            ctx.font = "bold 12px Georgia";
-            ctx.textAlign = "center";
-
-            const glow = Math.sin(
-              frame * 0.04 + x * 3 + y * 4
-            );
-
-            ctx.fillStyle = glow > 0
-              ? "#ff9de2"
-              : "#c99aff";
-
-            ctx.shadowColor = "#ff42c8";
-            ctx.shadowBlur = 12;
-
-            ctx.fillText(words[index], 0, 0);
-
-            ctx.restore();
+          if (a * a * a - x * x * y * y * y > 0) {
+            continue;
           }
+
+          const word = document.createElement("span");
+
+          word.className = "love-word";
+
+          word.textContent =
+            words[Math.floor(Math.random() * words.length)];
+
+          word.style.left =
+            (width / 2 + x * width * 0.37) + "px";
+
+          word.style.top =
+            (height / 2 - y * height * 0.37) + "px";
+
+          container.appendChild(word);
         }
-
-        ctx.restore();
-
-        frame++;
-        requestAnimationFrame(animate);
       }
-
-      animate();
     }
   </script>
-<script>
-(function () {
-  const container = document.getElementById("wordHeart");
-  if (!container) return;
 
-  const words = [
-    "Я тебя люблю",
-    "I love you",
-    "Je t'aime",
-    "Te amo",
-    "Ich liebe dich",
-    "Ti amo",
-    "愛してる",
-    "사랑해",
-    "Eu te amo",
-    "Люблю тебя",
-    "Я тебя люблю",
-    "I love you"
-  ];
-
-  function buildHeart() {
-    container.innerHTML = "";
-
-    const width = container.clientWidth || 320;
-    const height = 390;
-
-    for (let y = -1.3; y <= 1.3; y += 0.075) {
-      for (let x = -1.3; x <= 1.3; x += 0.075) {
-        const a = x * x + y * y - 1;
-
-        if (a * a * a - x * x * y * y * y > 0) continue;
-
-        const word = document.createElement("span");
-        word.className = "love-word";
-        word.textContent = words[
-          Math.floor(Math.random() * words.length)
-        ];
-
-        word.style.left = (width / 2 + x * width * 0.37) + "px";
-        word.style.top = (height / 2 - y * height * 0.37) + "px";
-
-        container.appendChild(word);
-      }
-    }
-  }
-
-  buildHeart();
-
-  window.addEventListener("resize", buildHeart);
-})();
-</script>
 </body>
 </html>
