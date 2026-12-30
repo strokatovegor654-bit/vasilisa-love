@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -47,29 +48,43 @@
       </div>
 
       <p>И я хочу, чтобы таких моментов было ещё очень много. 💗</p>
-      <button id="secretHeart" class="secret-heart">
-  💗
-  <span>Маленький секрет для тебя</span>
-</button>
 
-<div id="secretLetter" class="secret-letter">
-  <div class="secret-letter-card">
-    <button id="closeSecret" class="close-secret">×</button>
-    <div class="secret-envelope">💌</div>
-    <h2>Милая ❤️</h2>
-    <p>
-      Если ты нашла это послание, знай: ты — одно из самых
-      прекрасных событий в моей жизни.
-    </p>
-    <p>
-      Я хочу создавать с тобой воспоминания, смеяться,
-      преодолевать трудности и встречать каждый новый день
-      рядом с тобой.
-    </p>
-    <p>Я выбираю тебя. Сегодня, завтра и всегда. ❤️</p>
-    <div class="secret-signature">Твой человек ❤️</div>
-  </div>
-</div>
+      <!-- ЕДИНСТВЕННОЕ СЕКРЕТНОЕ СЕРДЕЧКО -->
+      <div id="secretLove">
+        <button id="secretOpen" type="button">
+          💗
+          <span>Маленький секрет для тебя</span>
+        </button>
+
+        <div id="secretModal">
+          <div class="secret-paper">
+            <button id="secretClose" type="button">×</button>
+
+            <div class="secret-icon">💌</div>
+
+            <h2>Милая ❤️</h2>
+
+            <p>
+              Если ты нашла это послание, знай:
+              ты — одно из самых прекрасных событий
+              в моей жизни.
+            </p>
+
+            <p>
+              Я хочу создавать с тобой воспоминания,
+              смеяться, преодолевать трудности и
+              встречать каждый новый день рядом с тобой.
+            </p>
+
+            <p>
+              Я выбираю тебя. Сегодня, завтра и всегда. ❤️
+            </p>
+
+            <div class="secret-end">С любовью ❤️</div>
+          </div>
+        </div>
+      </div>
+
       <button onclick="nextPage(4)">Моё признание ❤️</button>
     </section>
 
@@ -85,66 +100,33 @@
       </div>
     </section>
   </main>
-<audio id="loveMusic" src="love.mp3" preload="auto" loop></audio>
 
-<button id="musicButton" class="music-button" aria-label="Включить музыку">
-  ♡ 🎵
-</button>
-  <script src="script.js"></script>
-  <!-- СЕКРЕТНОЕ ПОСЛАНИЕ -->
-<div id="secretLove" class="gallery-secret">
-  <button id="secretOpen" type="button">
-    💗
-    <span>У меня есть секрет для тебя...</span>
+  <audio id="loveMusic" src="love.mp3" preload="auto" loop></audio>
+
+  <button id="musicButton" class="music-button" aria-label="Включить музыку">
+    ♡ 🎵
   </button>
 
-  <div id="secretModal" style="display: none;">
-    <div class="secret-paper">
-      <button id="secretClose">×</button>
+  <script src="script.js"></script>
 
-      <div class="secret-icon">💌</div>
+  <script>
+    const secretOpen = document.getElementById("secretOpen");
+    const secretModal = document.getElementById("secretModal");
+    const secretClose = document.getElementById("secretClose");
 
-      <h2>Милая ❤️</h2>
+    secretOpen.addEventListener("click", function () {
+      secretModal.classList.add("secret-visible");
+    });
 
-      <p>
-        Если ты нашла это послание, знай:
-        ты — одно из самых прекрасных событий
-        в моей жизни.
-      </p>
-
-      <p>
-        Я хочу создавать с тобой воспоминания,
-        смеяться, преодолевать трудности и
-        встречать каждый новый день рядом с тобой.
-      </p>
-
-      <p>
-        Я выбираю тебя. Сегодня, завтра и всегда. ❤️
-      </p>
-
-      <div class="secret-end">С любовью ❤️</div>
-    </div>
-  </div>
-</div>
-
-<script>
-  const secretOpen = document.getElementById("secretOpen");
-  const secretModal = document.getElementById("secretModal");
-  const secretClose = document.getElementById("secretClose");
-
-  secretOpen.addEventListener("click", () => {
-    secretModal.classList.add("secret-visible");
-  });
-
-  secretClose.addEventListener("click", () => {
-    secretModal.classList.remove("secret-visible");
-  });
-
-  secretModal.addEventListener("click", (e) => {
-    if (e.target === secretModal) {
+    secretClose.addEventListener("click", function () {
       secretModal.classList.remove("secret-visible");
-    }
-  });
-</script>
+    });
+
+    secretModal.addEventListener("click", function (event) {
+      if (event.target === secretModal) {
+        secretModal.classList.remove("secret-visible");
+      }
+    });
+  </script>
 </body>
 </html>
