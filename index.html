@@ -303,6 +303,56 @@
       animate();
     }
   </script>
+<script>
+(function () {
+  const container = document.getElementById("wordHeart");
+  if (!container) return;
 
+  const words = [
+    "Я тебя люблю",
+    "I love you",
+    "Je t'aime",
+    "Te amo",
+    "Ich liebe dich",
+    "Ti amo",
+    "愛してる",
+    "사랑해",
+    "Eu te amo",
+    "Люблю тебя",
+    "Я тебя люблю",
+    "I love you"
+  ];
+
+  function buildHeart() {
+    container.innerHTML = "";
+
+    const width = container.clientWidth || 320;
+    const height = 390;
+
+    for (let y = -1.3; y <= 1.3; y += 0.075) {
+      for (let x = -1.3; x <= 1.3; x += 0.075) {
+        const a = x * x + y * y - 1;
+
+        if (a * a * a - x * x * y * y * y > 0) continue;
+
+        const word = document.createElement("span");
+        word.className = "love-word";
+        word.textContent = words[
+          Math.floor(Math.random() * words.length)
+        ];
+
+        word.style.left = (width / 2 + x * width * 0.37) + "px";
+        word.style.top = (height / 2 - y * height * 0.37) + "px";
+
+        container.appendChild(word);
+      }
+    }
+  }
+
+  buildHeart();
+
+  window.addEventListener("resize", buildHeart);
+})();
+</script>
 </body>
 </html>
