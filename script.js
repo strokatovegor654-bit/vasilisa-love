@@ -564,3 +564,28 @@
   }
 
 })();
+
+document.addEventListener("DOMContentLoaded", function () {
+  const finalPage = document.getElementById("page4");
+
+  if (!finalPage) return;
+
+  if (document.getElementById("openReasonsButton")) return;
+
+  const button = document.createElement("button");
+
+  button.id = "openReasonsButton";
+  button.className = "reasons-button";
+  button.textContent = "Ещё 100 причин, почему я тебя люблю 💗";
+
+  button.onclick = function () {
+    if (typeof nextPage === "function") {
+      nextPage(7);
+      setTimeout(function () {
+        if (typeof showReason === "function") showReason(0);
+      }, 100);
+    }
+  };
+
+  finalPage.appendChild(button);
+});
