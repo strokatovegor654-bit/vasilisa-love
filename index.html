@@ -108,7 +108,6 @@
   </button>
 
   <script src="script.js"></script>
-
 <script>
 const secretOpen = document.getElementById("secretOpen");
 const secretModal = document.getElementById("secretModal");
@@ -117,45 +116,44 @@ const secretClose = document.getElementById("secretClose");
 let heartTimer = null;
 
 function createSecretHeart() {
-  const paper = document.querySelector(".secret-paper");
-  if (!paper) return;
-
   const heart = document.createElement("span");
+
   heart.className = "secret-particle";
   heart.textContent = ["💗", "💕", "❤️", "✨"][
     Math.floor(Math.random() * 4)
   ];
 
-  heart.style.left = (5 + Math.random() * 85) + "%";
-  heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+  heart.style.left = (5 + Math.random() * 90) + "%";
+  heart.style.bottom = "10%";
 
-  paper.appendChild(heart);
+  secretModal.appendChild(heart);
 
-  setTimeout(() => heart.remove(), 5500);
+  setTimeout(() => heart.remove(), 4000);
 }
 
-secretOpen.addEventListener("click", function () {
+secretOpen.addEventListener("click", () => {
   secretModal.classList.add("secret-visible");
 
   clearInterval(heartTimer);
 
-  for (let i = 0; i < 8; i++) {
-    setTimeout(createSecretHeart, i * 150);
+  for (let i = 0; i < 12; i++) {
+    setTimeout(createSecretHeart, i * 120);
   }
 
-  heartTimer = setInterval(createSecretHeart, 450);
+  heartTimer = setInterval(createSecretHeart, 350);
 });
 
 function closeSecretLetter() {
   secretModal.classList.remove("secret-visible");
   clearInterval(heartTimer);
 
-  document.querySelectorAll(".secret-particle").forEach(el => el.remove());
+  secretModal.querySelectorAll(".secret-particle")
+    .forEach(heart => heart.remove());
 }
 
 secretClose.addEventListener("click", closeSecretLetter);
 
-secretModal.addEventListener("click", function(event) {
+secretModal.addEventListener("click", event => {
   if (event.target === secretModal) {
     closeSecretLetter();
   }
