@@ -583,3 +583,56 @@ main > .page.active {
 #page5.active > button[onclick*="nextPage(4)"] {
   display: inline-block !important;
 }
+
+/* СТРАНИЦА 7 — 100 ПРИЧИН */
+#page7 {
+  display: none;
+  text-align: center;
+}
+
+#page7.active {
+  display: block !important;
+}
+
+#page7 .reasons-card {
+  position: relative;
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 30px 20px;
+  border: 1px solid #ff80bd;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #351044, #160722);
+  box-shadow: 0 0 30px #ff4f9a66;
+  color: #ffe5f1;
+}
+
+#page7 .reason-number {
+  color: #ff9acb;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+#page7 .reason-heart {
+  font-size: 45px;
+  animation: reasonPulse 1.5s infinite;
+}
+
+#page7 .reason-text {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  line-height: 1.5;
+  margin: 20px 0;
+  color: white;
+}
+
+#page7 button {
+  margin: 12px auto;
+}
+
+@keyframes reasonPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
