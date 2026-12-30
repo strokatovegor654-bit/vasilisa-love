@@ -496,3 +496,26 @@ button:hover {
     opacity: 0;
   }
 }
+/* СЕКРЕТНОЕ СЕРДЦЕ ИЗ СЛОВ */
+
+#loveHeartCanvas {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 25px #ff42b5);
+}
+
+.magic-star-button {
+  background: linear-gradient(135deg, #a52cbb, #ff4f9a);
+  animation: secretPulse 2s infinite;
+}
+
+.heart-message {
+  color: #ffd5ed;
+  text-shadow: 0 0 15px #ff4f9a;
+  font-size: 19px;
+  line-height: 1.7;
+  margin-top: 15px;
+}
