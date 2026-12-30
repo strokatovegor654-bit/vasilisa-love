@@ -546,4 +546,33 @@ document.querySelectorAll("button").forEach(button => {
     setTimeout(updateSecretHeart, 100);
   });
 });
+  // Управление секретным сердечком
+function showSecretOnlyInGallery() {
+  const secret = document.getElementById("secretLove");
+  const gallery = document.getElementById("page5");
+
+  if (!secret || !gallery) return;
+
+  secret.style.setProperty(
+    "display",
+    gallery.classList.contains("active") ? "block" : "none",
+    "important"
+  );
+}
+
+// Следим за переключением страниц
+const galleryObserver = new MutationObserver(() => {
+  showSecretOnlyInGallery();
+});
+
+const galleryPage = document.getElementById("page5");
+
+if (galleryPage) {
+  galleryObserver.observe(galleryPage, {
+    attributes: true,
+    attributeFilter: ["class"]
+  });
+}
+
+showSecretOnlyInGallery();
 })();
